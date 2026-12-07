@@ -1,0 +1,71 @@
+:root {
+  --cor-fundo: #121629;
+  --cor-carta: #232946;
+  --cor-borda-acerto: #4ade80;
+  --tempo-giro: 0.5s;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  background: var(--cor-fundo);
+}
+
+.memory-game {
+  height: min(760px, 94vh);
+  aspect-ratio: 8 / 9;
+  max-width: 94vw;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  perspective: 1000px;
+}
+
+.memory-card {
+  width: calc(25% - 10px);
+  height: calc(33.333% - 10px);
+  margin: 5px;
+  position: relative;
+  cursor: pointer;
+  transform: scale(1);
+  transform-style: preserve-3d;
+  transition: transform var(--tempo-giro);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+}
+
+.memory-card:active {
+  transform: scale(0.96);
+  transition: transform 0.15s;
+}
+
+.memory-card.flip {
+  transform: rotateY(180deg);
+}
+
+.memory-card.matched .front-face {
+  border: 3px solid var(--cor-borda-acerto);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.6);
+}
+
+.front-face,
+.back-face {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 8px;
+  background: var(--cor-carta);
+  backface-visibility: hidden;
+  padding: 0;
+  object-fit: cover;
+}
+
+.front-face {
+  transform: rotateY(180deg);
+}
